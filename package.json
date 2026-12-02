@@ -29,7 +29,14 @@
     "pg": "^8.13.0",
     "uuid": "^10.0.0",
     "zod": "^3.23.8",
-    "@prisma/client": "^6.19.0"
+    "@prisma/client": "^6.19.0",
+    "@bonfida/spl-name-service": "^4.0.1",
+    "@metaplex-foundation/umi": "^1.6.0",
+    "@solana/kit": "^8.6.0",
+    "@solana/signers": "^8.6.0",
+    "@solana/web3.js": "^1.99.0",
+    "@tiplink/api": "^0.3.1",
+    "srs-lib": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
@@ -37,7 +44,7 @@
     "@types/uuid": "^10.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.5",
+    "vitest": "^5.1.0",
     "@eslint/js": "^9.39.1",
     "@next/eslint-plugin-next": "^16.0.1",
     "eslint": "^9.39.1",

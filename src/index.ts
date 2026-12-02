@@ -6,6 +6,8 @@ import { issueConsentToken, computeLoopHealth, getClarityReport, validateConsent
 import type { LoopState, IntentionVector } from "./types.js";
 import { hashProof, validateProofSubmission, verifyWithConfiguredVerifier, type IntentionProofSubmission, type ProofRecord } from "./zk-proof.js";
 import { buildPublicSignals, getZkInitError, initZkVerifier, isZkReady, verifyZkProof, type ZkProofPayload } from "./zk-verifier.js";
+import { loadSolanaConfig } from "./solana/config.js";
+import { registerSolanaRoutes } from "./solana/routes.js";
 
 dotenv.config();
 
@@ -17,6 +19,8 @@ const proofRecords = new Map<string, ProofRecord>();
 const usedProofNonces = new Set<string>();
 
 app.get("/health", async () => ({ ok: true }));
+// Read-only Solana status. Disabled unless an operator configures it; never affects /health.
+await registerSolanaRoutes(app, loadSolanaConfig());
 
 app.post("/loops", async (request, reply) => {
   const { purpose } = request.body as { purpose: string };
