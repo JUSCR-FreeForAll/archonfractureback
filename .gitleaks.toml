@@ -1,0 +1,53 @@
+# Archon Fracture Back / Lost Legacies Live — Gitleaks configuration
+# Aligns with Lost Legacies Live Secret Management Policy
+# Extends default rules with domain-specific patterns for Solana / authorities.
+
+title = "Archon Fracture Back secret scanning rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "solana-private-key-base58"
+description = "Solana private key (base58-encoded secret key material)"
+regex = '''(?i)(?:solana|phantom|keypair|secret[_-]?key|private[_-]?key)[\s\"'=:]{0,20}([1-9A-HJ-NP-Za-km-z]{87,88})'''
+keywords = ["solana", "phantom", "keypair", "secretkey", "privatekey"]
+
+[[rules]]
+id = "solana-base58-long"
+description = "Long base58 string likely to be a Solana secret key (standalone)"
+regex = '''\b([1-9A-HJ-NP-Za-km-z]{87,88})\b'''
+
+[[rules]]
+id = "bip39-seed-phrase"
+description = "BIP39 mnemonic / seed phrase (12 or 24 words)"
+regex = '''(?i)(?:seed[_-]?phrase|mnemonic|recovery[_-]?phrase|secret[_-]?phrase)[\s\"'=:]{0,30}((?:[a-z]+\s+){11,23}[a-z]+)'''
+keywords = ["seedphrase", "mnemonic", "recoveryphrase", "secretphrase"]
+
+[[rules]]
+id = "authority-keywords"
+description = "Mint / upgrade / freeze authority credentials near assignment"
+regex = '''(?i)(?:mint[_-]?authority|upgrade[_-]?authority|freeze[_-]?authority|program[_-]?authority)[\s\"'=:]{0,20}([A-Za-z0-9+/=_-]{20,})'''
+keywords = ["mintauthority", "upgradeauthority", "freezeauthority"]
+
+[allowlist]
+description = "Allowlisted paths and patterns (examples, tests, docs)"
+paths = [
+  '''(?i)gitleaks\.toml''',
+  '''(?i)\.gitleaks\.toml''',
+  '''(?i)docs/.*\.md''',
+  '''(?i).*\.example$''',
+  '''(?i).*\.example\..*''',
+  '''(?i)package-lock\.json''',
+  '''(?i)pnpm-lock\.yaml''',
+  '''(?i)yarn\.lock''',
+]
+
+regexes = [
+  '''(?i)example[_-]?key''',
+  '''(?i)your[_-]?private[_-]?key[_-]?here''',
+  '''(?i)replace[_-]?me''',
+  '''(?i)xxx+''',
+  '''(?i)placeholder''',
+  '''0{10,}''',
+]
