@@ -1,0 +1,9 @@
+# Seamcraft v1 pilot — implementation status
+
+Source committed: canonical IDs and explicit legacy aliases, strict Zod v1 Draft record and batch schemas, operation-set CRDT with whole-record deterministic winner (Lamport counter, replica ID, operation ID), in-memory scoped batch/pull checkpoint pilot, and six Vitest cases. Client timestamps never choose winners. Only low-risk drafts are eligible; no consent, identity, settlement or authorization fields are mergeable. Replica counters must be maintained by callers; no authenticated actor/replica binding yet. The prototype retains all operations and is not suitable for unbounded production traffic.
+
+Existing IndexedDB store is unchanged: atomic record/outbox prototype, no migration performed. Legacy mapping is a helper only; existing records must be explicitly classified, validated and migrated without loss. JSON-LD context identifier is pinned, but publication/expansion and per-domain semantic schemas remain pending. SQLite, durable server idempotency and audit digests, authenticated network routes, actual reconnect/restart, revocation, deletion/tombstones, Solana/Phoenix Fortress adapters and MCP remain pending. No production readiness claim.
+
+Tests are authored, not reported as passing. Root build configuration and dependency resolution must be verified; standalone rootDir currently excludes tests and seamcraft. CI must be inspected before merge. No production deployment or merge authorized.
+
+Recovery candidates (inspect and selectively port only): codex/phoenix-fortress-integration; codex/tre-life-stewardship-backup; codex/symphony-chatgpt-governance (draft PR #2); feature/juscr-multi-runtime-crypto; feature/lilith-collaboration-portal. Existing seamcraft-implementation-plan.md and IndexedDB prototype preserved. No historical branch merged or restored.
