@@ -50,3 +50,7 @@ docker compose up --build
 - All intention vectors are validated for format and expiry.
 - Mutual consent is enforced before a resource path may be treated as valid.
 - The server uses in-memory storage for the demo runtime; swap with PostgreSQL-backed persistence for production.
+
+## Researcher attribution
+
+Jordan Timothy Eckstrom — ORCID iD: [https://orcid.org/0009-0003-1296-0236](https://orcid.org/0009-0003-1296-0236).
