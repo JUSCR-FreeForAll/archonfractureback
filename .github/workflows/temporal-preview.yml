@@ -1,0 +1,34 @@
+name: Temporal preview validation
+on:
+  push:
+    branches: [integration/temporal-phoenix-reconciliation]
+    paths: ['temporal/**', '.github/workflows/temporal-preview.yml']
+  pull_request:
+    paths: ['temporal/**', '.github/workflows/temporal-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: temporal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: |
+          for file in *.cjs; do node --check "$file"; done
+      - name: Install matching SDKs for preview
+        run: |
+          VERSION="$(npm view @temporalio/worker version)"
+          npm install --no-audit --no-fund --save-exact "@temporalio/worker@$VERSION" "@temporalio/client@$VERSION" "@temporalio/workflow@$VERSION"
+      - name: Run disposable Temporal test server
+        working-directory: temporal
+        run: |
+          npm install --no-save "@temporalio/testing@$(node -p "require('@temporalio/worker/package.json').version")"
+          node ci-smoke.cjs
