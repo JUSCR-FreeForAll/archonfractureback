@@ -1,0 +1,14 @@
+{
+  "name": "lost-legacies-temporal-preview",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test policy.test.cjs",
+    "worker": "node run.cjs worker",
+    "smoke": "node run.cjs smoke",
+    "reconcile": "node run.cjs reconcile"
+  }
+}
