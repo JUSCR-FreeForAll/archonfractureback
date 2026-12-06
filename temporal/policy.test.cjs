@@ -1,0 +1,9 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {phoenix,privateTime,programStatus}=require('./policy.cjs');
+test('unknown gate blocks',()=>assert.equal(phoenix({}).state,'blocked'));
+test('paused gate blocks',()=>assert.equal(phoenix({gateVerified:true,pauseState:'paused',recoveryApproved:true,healthVerified:true}).state,'blocked'));
+test('complete evidence still needs review',()=>assert.deepEqual(phoenix({gateVerified:true,pauseState:'unpaused',recoveryApproved:true,healthVerified:true}),{state:'review_required',externalActions:false}));
+test('dual zero private only',()=>{for(const origin of ['0_m','0_f'])assert.equal(privateTime({origin,operation:'draft'}).state,'private_only')});
+test('publication and realm transitions denied',()=>{assert.equal(privateTime({origin:'0_f',operation:'publish'}).state,'blocked');assert.equal(privateTime({origin:'1',operation:'draft'}).state,'blocked')});
+test('missing and mismatched programs',()=>{assert.equal(programStatus(null,'loader'),'not_found');assert.equal(programStatus({executable:true,owner:'other'},'loader'),'mismatch');assert.equal(programStatus({executable:true,owner:'loader'},'loader'),'executable_owner_matches')});
